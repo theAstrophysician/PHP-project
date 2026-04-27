@@ -1,0 +1,44 @@
+#title {
+    text-align: center;
+    background-color: #333;
+    padding:20px;
+    color : white;
+    letter-spacing: 2px;
+    font-weight: 500;
+}
+
+.box1 h2 {
+    float: left;
+}
+
+.box1 button {
+    float: right;
+}
+
+.container {
+    margin-top: 50px;
+}
+
+
+
+.margin-b {
+    display: flex;         /* Active le mode Flexbox */
+    align-items: center;   /* Aligne verticalement le texte et l'input au milieu */
+    margin-bottom: 1rem;   /* Équivalent du mb-3 de Bootstrap */
+}
+
+/* On fixe une largeur au label pour que tous les inputs soient alignés */
+.margin-b label {
+    width: 150px;          /* Largeur fixe pour la colonne de gauche */
+    min-width: 150px;      /* Empêche le label de rétrécir */
+    margin-right: 15px;    
+    font-weight: bold;
+}
+
+.margin-b input {
+    flex: 1;               /* L'input s'étire pour remplir le reste de la ligne */
+}
+
+
+
+
