@@ -58,6 +58,7 @@
                             <td><?php echo $row['quantity']; ?></td>
                             <td><?php echo $row['price'];?></td>
                             <td><?php echo $row['code'];?></td>
+                            <td><a class="btn btn-primary" href="DetailsProduct.php?id_product=<?php echo $row['id_product']; ?>">Details</a></td>
                             <td><a class="btn btn-success" href="UpdateProduct.php?id_product=<?php echo $row['id_product']; ?>">Update</a></td>
                             <td><a class="btn btn-danger" href="DeleteProduct.php?id_product=<?php echo $row['id_product']; ?>" 
                                 onclick="return confirm('Etes vous sûr de vouloir supprimer l élement ID <?php echo $row['id_product']; ?> ')"> Delete </a></td>
