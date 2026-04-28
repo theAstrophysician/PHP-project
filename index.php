@@ -3,9 +3,15 @@
 
  <div class="box1">
             <h2>Products List</h2>
+            <div id="search">
+                <form action="index.php" method="GET">
+                    <input type="text" class="form-control" value="<?php if(isset($_GET['query'])){echo $_GET['query'];} ?>" name="query" placeholder="Rechercher un produit..." required>
+                    <button type="submit" class="btn btn-primary" onclick="<?php if (empty($search)):?>window.location.href='index.php'<?php endif; ?>">Rechercher</button>
+                </form>
             <button type="button" class="btn btn-primary" onclick="window.location.href='AddProduct.php';">
                     Ajouter produits
             </button>
+             </div>
 </div>
     <div class="box2"> 
         <table class="table  table-hover table-bordred table-striped">

@@ -19,6 +19,23 @@
     margin-top: 50px;
 }
 
+#search {
+    justify-self: center;
+    display: inline-flex;
+    float: right;
+}
+
+#search form {
+    margin-right: 20px;
+    border: 1px lightblue solid;
+    display: flex;
+}
+
+#search form input {
+    margin-right: 10px;
+    padding-bottom: 5px;
+    padding-top: 5px;
+}
 
 
 .margin-b {
