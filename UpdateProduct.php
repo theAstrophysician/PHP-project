@@ -104,7 +104,7 @@
                     </select>
                 </div>
                 <div class="d-flex justify-content-end gap-2">
-                    <button type="reset" class="btn btn-outline-secondary" onclick="window.location.href='index.php' ">Annuler</button>
+                    <button type="reset" class="btn btn-outline-secondary" onclick="window.location.href='index.php?status=success'">Annuler</button>
                     <button type="submit" class="btn btn-primary" >Update</button>
                 </div>
             </form>

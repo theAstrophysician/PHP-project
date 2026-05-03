@@ -30,7 +30,7 @@
             <h5 class="mb-0">Details Produit</h5>
         </div>
         <div class="card-body">
-            <form action="UpdateProduct.php" method="POST">
+            <form action="DetailsProduct.php" method="POST">
                 
 
                 <div class="margin-b">
