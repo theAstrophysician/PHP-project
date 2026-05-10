@@ -73,18 +73,24 @@
       //ici ont recupère les donner envoyer à notre serveur via post
         if($_SERVER["REQUEST_METHOD"] == "POST"){
 
+          
             $name_product = $_POST['name_product'];
             $description = $_POST['description'];
             $quantity = $_POST['quantity'];
             $price = $_POST['price'];
             $category = $_POST['category'];
+
+               
         
             
             //ici vérification puis connection à la base de données et execution de la réquête
             if(empty($name_product) || empty($description) || empty($quantity) || empty($price) || empty($category)){
                 echo "Veuiller remplir tout les champs.", "<br>";
-            }
-            else{
+            }else if (!preg_match("/^[a-zA-Z\s]+$/", $name_product)) {
+
+                echo "Le nom du produit doit pas contenir de chiffres (chiffres)";
+
+            }else{
                 $sql = "INSERT INTO `products` (name_product,description,quantity,price,id_category) VALUES ('$name_product','$description','$quantity','$price','$category')";
                 try{
                     mysqli_query($conn , $sql);

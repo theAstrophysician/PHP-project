@@ -13,8 +13,13 @@
     <div class="div1">
       <h1 id="title">Products Selling App</h1>
       <div class="div2">
-        <div id="product"><a href="/PHP-projet/index.php" >Produits</a></div>
-        <div id="category"><a href="/PHP-projet/Category\Category.php">Catégories</a></div>
+          <?php
+        // Pour pourvoir récupère le nom du fichier actuel dans lequel on est(ex: index.php)
+            $current_uri = $_SERVER['REQUEST_URI'];
+        ?>
+        <a href="/PHP-projet/Accueil.php"  > Accuiel </a>
+        <a href="/PHP-projet/index.php"  > Produits </a>
+        <a href="/PHP-projet/Category\Category.php"  > Catégories </a>
       </div>
     </div>
     <div class="container">

@@ -56,7 +56,7 @@
     flex: 1;               /* L'input s'étire pour remplir le reste de la ligne */
 }
 
-.div2{
+.div2 {
     display: flex;
     justify-content: space-evenly;
       text-align: left;
@@ -65,6 +65,20 @@
     color : white;
     font-weight: 500;
 }
+
+.div2 a {
+    text-decoration: none; /* Enlève le soulignement */
+    color: black;
+    padding: 5px 10px;
+    transition: background 0.3s;
+}
+
+.div2 a.active {
+    background-color: rgb(247, 0, 255); /* Couleur du surligneur */
+    font-weight: bold;
+    border-radius: 4px;
+}
+
 
 #product {
     color : lightgreen;

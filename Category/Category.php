@@ -17,7 +17,6 @@
         <table class="table  table-hover table-bordred table-striped">
             <thead>
                 <tr>
-                    <th>N</th>
                     <th>Code</th>
                     <th>Libellé</th>
                     <th>     Actions   </th>
@@ -27,6 +26,7 @@
             <tbody>
                 <tr>
                 <?php 
+
                         $parPage = 5;
                         $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
                         $debut = ($page - 1) * $parPage;
@@ -57,12 +57,11 @@
                     die("query failed".mysqli_error($conn));
                  }else{
                     //print_r($result);
-                    $j = (($page - 1) * $parPage) + 1;
+                    //$j = (($page - 1) * $parPage) + 1;
                    
                     while($row = mysqli_fetch_assoc($result)){
                         ?>
                         <tr>
-                            <td><?php echo $j++ ?></td>
                             <td><?php echo $row['code']; ?></td>
                             <td><?php echo $row['libelle']; ?></td>
                             <td><a class="btn btn-primary" href="DetailsCategory.php?id_category=<?php echo $row['id_category']; ?>">Details</a></td>
@@ -107,7 +106,6 @@
             <?php endif; ?>
         </ul>
     </nav>
-            
 
 <?php include('c:\laragon\www\PHP-projet\footer.php'); ?>        
    

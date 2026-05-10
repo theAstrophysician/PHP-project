@@ -11,6 +11,7 @@ CREATE TABLE products(
     id_category INT NOT NULL,
     FOREIGN KEY(id_category) REFERENCES category(id_category));
 
+
 CREATE TABLE category(
     id_category INT PRIMARY KEY AUTO_INCREMENT,
     code VARCHAR(20) NOT NULL,

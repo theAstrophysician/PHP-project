@@ -17,7 +17,6 @@
         <table class="table  table-hover table-bordred table-striped">
             <thead>
                 <tr>
-                    <th>N</th>
                     <th>Name</th>
                     <th>Description</th>
                     <th>Quantité</th>
@@ -60,12 +59,11 @@
                     die("query failed".mysqli_error($conn));
                  }else{
                     //print_r($result);
-                    $i = (($page - 1) * $parPage) + 1;
+                   // $i = (($page - 1) * $parPage) + 1;
                    
                     while($row = mysqli_fetch_assoc($result)){
                         ?>
                         <tr>
-                            <td><?php echo $i++ ?></td>
                             <td><?php echo $row['name_product']; ?></td>
                             <td><?php echo $row['description']; ?></td>
                             <td><?php echo $row['quantity']; ?></td>

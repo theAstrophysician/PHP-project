@@ -2,7 +2,7 @@
 <?php include('db_connection.php')?>
 
 <?php 
-//première en cas de post des données ou update on comfirme et aura éxecute de la requête et update nos données sans problème
+//premièrement en cas de post des données ou update on comfirme et aura l'éxecution de la requête et update nos données sans problème
 //mais avent cela avec la methide GET nous permettra de trouve id du produit conserner se connecter 
 //pour entrer ses données, déja en dans la base de données et après ça on poura modifier ses données pour un update plus facile
     if($_SERVER['REQUEST_METHOD'] == "POST"){
@@ -14,16 +14,28 @@
             $price = $_POST['price'];
             $id_category = $_POST['category'];
 
-            $query = "UPDATE `products` set  name_product = '$name_product', description = '$description', quantity = '$quantity',
+
+            if(empty($name_product) || empty($description) || empty($quantity) || empty($price) || empty($id_category)){
+                echo "Veuiller remplir tout les champs.", "<br>";
+            }else if (!preg_match("/^[a-zA-Z\s]+$/", $name_product)) {
+
+                echo "Le nom du produit doit pas contenir de chiffres (chiffres)";
+
+            }else{
+                 $query = "UPDATE `products` set  name_product = '$name_product', description = '$description', quantity = '$quantity',
                             price = '$price', id_category = '$id_category'  where id_product = '$id_product' ";
 
-            $result = mysqli_query($conn, $query);    
-            if($result){
-                header('location:index.php?update_msg=You have successfully updated the data.');
-                exit();
-            }else{
-                die("query failed".mysqli_error($conn));
-            }             
+                
+                $result = mysqli_query($conn, $query);    
+                if($result){
+                    header('location:index.php?update_msg=You have successfully updated the data.');
+                    exit();
+                }else{
+                    die("query failed".mysqli_error($conn));
+                } 
+            }
+
+                       
     } else {
             if(isset($_GET['id_product'])){
             
@@ -38,6 +50,7 @@
                     $description = $row['description'];
                     $quantity = $row['quantity'];
                     $price = $row['price'];
+                    $id_category = $row['id_category'];
                 }else{
                     die("query failed".mysqli_error($conn));
                 }
@@ -86,7 +99,6 @@
                 <div class="mb-3">
                     <label for="category" class="form-label">Catégorie</label>
                     <select class="form-select" id="category" name="category"  required>
-                    <option selected disabled value="">Choisir une catégorie...</option>
                     <?php 
                     //affichage des options de category avec la column libelle
                         $query2 = "select * from  `category` ";
@@ -97,7 +109,10 @@
                         }else{
                             //print_r($result);
                             while($row = mysqli_fetch_assoc($result2)){
-                            echo "<option value= '{$row['id_category']}' > {$row['libelle']} </option>";
+
+                                 $selected = ($row['id_category'] == $id_category) ? "selected" : "";
+
+                               echo "<option value = '{$row['id_category']}' $selected > {$row['libelle']} </option>";
                             }
                         }    
                     ?>

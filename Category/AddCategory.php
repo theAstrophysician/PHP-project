@@ -47,8 +47,11 @@
             //ici vérification puis connection à la base de données et execution de la réquête
             if(empty($code) || empty($libelle) ){
                 echo "Veuiller remplir tout les champs.", "<br>";
-            }
-            else{
+            }else if (!preg_match("/^[a-zA-Z\s]+$/", $code)) {
+
+                echo "Le code ne doit pas contenir de chiffres (chiffres)";
+
+            }else{
                 $sql = "INSERT INTO `category` (code, libelle) VALUES ('$code','$libelle')";
                 try{
                     mysqli_query($conn , $sql);

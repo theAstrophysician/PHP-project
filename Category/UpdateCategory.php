@@ -11,16 +11,25 @@
             $code = $_POST['code'];
             $libelle = $_POST['libelle'];
             
+            if(empty($code) || empty($libelle) ){
+                echo "Veuiller remplir tout les champs.", "<br>";
+            }else if (!preg_match("/^[a-zA-Z\s]+$/", $code)) {
 
-            $query = "UPDATE `category` set  code = '$code', libelle = '$libelle', id_category = '$id_category'  where id_category = '$id_category' ";
+                echo "Le code ne doit pas contenir de chiffres (chiffres)";
 
-            $result = mysqli_query($conn, $query);    
-            if($result){
-                header('location:Category.php?update_msg=You have successfully updated the data.');
-                exit();
             }else{
-                die("query failed".mysqli_error($conn));
-            }             
+
+                $query = "UPDATE `category` set  code = '$code', libelle = '$libelle', id_category = '$id_category'  where id_category = '$id_category' ";
+
+                $result = mysqli_query($conn, $query);    
+                if($result){
+                    header('location:Category.php?update_msg=You have successfully updated the data.');
+                    exit();
+                }else{
+                    die("query failed".mysqli_error($conn));
+                }  
+            }
+
     } else {
             if(isset($_GET['id_category'])){
             

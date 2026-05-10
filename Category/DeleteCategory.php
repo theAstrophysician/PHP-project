@@ -5,16 +5,19 @@
     if(isset($_GET['id_category'])){
         $id_category = $_GET['id_category'];
 
-        $query = " DELETE  from `category` where id_category = '$id_category'; ";
+        try{
+             $query = " DELETE  from `category` where id_category = '$id_category'; ";
+             $result = mysqli_query($conn,$query);
 
-        $result = mysqli_query($conn,$query);
-
-         if($result){
-                header('location:Category.php?delete_msg=You have successfully updated the data.');
-                exit();
-            }else{
-                die("query failed".mysqli_error($conn));
-            }  
-    }
-
+            if($result){
+                    header('location:confirmation.html');
+                    exit();
+                }else{
+                    die("query failed".mysqli_error($conn));
+                }  
+        }catch(mysqli_sql_exception ){
+            header('location:no_confirmation.html');
+            echo "Action impossible : Vous devez d'abord supprimer (ou déplacer) les produits qui appartiennent à cette catégorie";
+        }
+    }    
 ?>
